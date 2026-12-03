@@ -1,0 +1,107 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = 'Parliamo del tuo progetto o patrimonio immobiliare',
+  subtitle = 'Per informazioni, consulenze riservate o appuntamenti a Bologna puoi contattarci direttamente telefonicamente o via email.',
+} = Astro.props;
+---
+
+<section class="contact-band">
+  <div class="container contact-band-inner">
+    <div class="contact-band-copy">
+      <span class="eyebrow eyebrow-light">Contatti Diretti</span>
+      <h2>{title}</h2>
+      <p>{subtitle}</p>
+    </div>
+
+    <div class="contact-band-actions">
+      <a href={SITE.phoneHref} class="direct-pill">
+        <small>Telefono</small>
+        <strong>{SITE.phone}</strong>
+      </a>
+      <a href={`mailto:${SITE.email}`} class="direct-pill">
+        <small>Email</small>
+        <strong>{SITE.email}</strong>
+      </a>
+      <a href="/contatti/" class="btn btn-gold">Tutti i recapiti e le sedi →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-band {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+    color: #ffffff;
+    padding-block: clamp(3rem, 5vw, 4.25rem);
+    border-top: 2px solid var(--gold-500);
+  }
+
+  .contact-band-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .eyebrow-light {
+    color: var(--gold-300);
+  }
+
+  .contact-band h2 {
+    color: #ffffff;
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-band p {
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+  }
+
+  .contact-band-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .direct-pill {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 1.2rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: #ffffff;
+  }
+
+  .direct-pill:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--gold-300);
+    color: #ffffff;
+  }
+
+  .direct-pill small {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold-300);
+  }
+
+  .direct-pill strong {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .contact-band-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

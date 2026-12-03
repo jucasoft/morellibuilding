@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = `${SITE.name} — ${SITE.tagline}. Bologna, dal ${SITE.foundedYear}.`,
+  image = '/images/bologna-torri.jpg',
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).toString();
+const ogImage = image.startsWith('http') ? image : new URL(image, SITE.url).toString();
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: SITE.name,
+  url: SITE.url,
+  logo: new URL('/images/logo-morelli.png', SITE.url).toString(),
+  image: ogImage,
+  description: SITE.tagline,
+  telephone: SITE.phone,
+  email: SITE.email,
+  vatID: `IT${SITE.vat}`,
+  foundingDate: String(SITE.foundedYear),
+  founder: {
+    '@type': 'Person',
+    name: SITE.founder,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: 'Bologna',
+    addressRegion: 'BO',
+    postalCode: '40128',
+    addressCountry: 'IT',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Bologna' },
+    { '@type': 'Country', name: 'Italia' },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content={jsonLd ? 'article' : 'website'} />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+
+    <link rel="icon" type="image/png" href="/images/logo-morelli.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

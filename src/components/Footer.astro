@@ -1,0 +1,210 @@
+---
+import { NAV_ITEMS, SITE } from '../data/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <img
+          src="/images/logo-morelli.png"
+          alt="Morelli Building & Real Estate"
+          width="108"
+          height="44"
+        />
+        <div>
+          <h3>{SITE.name}</h3>
+          <p class="footer-founded">Bologna · Dal {SITE.foundedYear}</p>
+        </div>
+      </div>
+      <p class="footer-desc">
+        {SITE.tagline}. Project Management, Business Case, Due Diligence tecnica e Agenzia
+        Immobiliare ({SITE.agencyRole}).
+      </p>
+      <p class="footer-vat">P.IVA {SITE.vat}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigazione</h4>
+      <ul>
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Recapiti Diretti</h4>
+      <ul class="contact-list">
+        <li>
+          <span>Sede</span>
+          <a href={SITE.address.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {SITE.address.legal}
+          </a>
+        </li>
+        <li>
+          <span>Telefono</span>
+          <a href={SITE.phoneHref}>{SITE.phone}</a>
+        </li>
+        <li>
+          <span>Email</span>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+        <li>
+          <span>PEC</span>
+          <a href={`mailto:${SITE.pec}`}>{SITE.pec}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© {currentYear} {SITE.name}. Tutti i diritti riservati.</p>
+      <div class="legal-links">
+        <a href={SITE.privacyUrl} target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href={SITE.cookieUrl} target="_blank" rel="noopener noreferrer">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--navy-950);
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr 1.2fr;
+    gap: 3rem;
+    padding-block: 4rem 3.25rem;
+  }
+
+  .footer-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .footer-logo-row img {
+    height: 44px;
+    width: auto;
+  }
+
+  .footer-brand h3 {
+    color: #ffffff;
+    font-size: 1.45rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .footer-founded {
+    color: var(--gold-300);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .footer-desc {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.92rem;
+    max-width: 400px;
+    margin-bottom: 1rem;
+  }
+
+  .footer-vat {
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.84rem;
+    margin: 0;
+  }
+
+  .footer-col h4 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .footer-col a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .footer-col a:hover {
+    color: var(--gold-300);
+  }
+
+  .contact-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .contact-list span {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-300);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-block: 1.25rem;
+    font-size: 0.84rem;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom p {
+    color: rgba(255, 255, 255, 0.62);
+    margin: 0;
+  }
+
+  .legal-links {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .legal-links a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+  }
+
+  .legal-links a:hover {
+    color: var(--gold-300);
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
+</style>

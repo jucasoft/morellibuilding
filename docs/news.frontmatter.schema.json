@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Morelli Building News Frontmatter",
+  "type": "object",
+  "required": ["title", "date", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Titolo dell'articolo o della proposta."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data di pubblicazione in formato ISO YYYY-MM-DD."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Estratto breve mostrato nelle card e nei meta tag SEO."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["News", "Immobili", "Progetti", "Eventi"],
+      "default": "News"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "draft": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se true, l'articolo viene escluso dalla build pubblica."
+    },
+    "location": {
+      "type": "string",
+      "description": "Località opzionale (es. 'Bologna, Centro Storico')."
+    },
+    "coverImage": {
+      "type": "string",
+      "description": "Percorso pubblico dell'immagine di copertina (es. '/uploads/news/foto.jpg')."
+    },
+    "coverAlt": {
+      "type": "string",
+      "description": "Testo alternativo accessibile per l'immagine di copertina."
+    },
+    "gallery": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "attachment": {
+      "type": "object",
+      "required": ["label", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

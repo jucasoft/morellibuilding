@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DirectContactBand from '../components/DirectContactBand.astro';
+---
+
+<BaseLayout
+  title="Servizi"
+  description="Business Case, Due Diligence tecnica e coordinamento legale/amministrativo, Project Management e consulenza per gare d'appalto."
+>
+  <PageHero
+    eyebrow="Consulenza Integrata"
+    title="Servizi"
+    lead="Supportiamo proprietà, investitori e committenti con un approccio multidisciplinare che unisce analisi economico-finanziaria, controllo tecnico e governo del cantiere."
+  />
+
+  <section class="section">
+    <div class="container bilingual-grid">
+      <div>
+        <div class="service-blocks">
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h2>Business Case</h2>
+            <p>
+              Analisi approfondita dell’affidabilità tecnica ed economica di offerte e appalti, a
+              supporto delle decisioni di investimento e dell’affidamento di contratti e concessioni.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h2>Due Diligence tecnica e coordinamento legale/amministrativo</h2>
+            <p>
+              Verifica puntuale degli aspetti strutturali, architettonici e impiantistici
+              dell’immobile, affiancata dal coordinamento legale e amministrativo nelle operazioni
+              di compravendita o locazione, con l’obiettivo concreto di ridurre i rischi.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h2>Project Management in fase di realizzazione</h2>
+            <p>
+              Coordinamento generale dell’intervento e controllo costante di costi, tempistiche e
+              qualità esecutiva, garantendo allineamento tra progettazione, imprese e committenza.
+            </p>
+          </article>
+        </div>
+
+        <div class="details-box">
+          <h3>In particolare</h3>
+          <ul>
+            <li>Promozione dell’iniziativa immobiliare sul mercato;</li>
+            <li>Consulenza nella scelta della procedura di appalto più idonea;</li>
+            <li>Consulenza per la redazione di Bando di gara, Capitolato e Contratto d’Appalto;</li>
+            <li>
+              Verifica e interfaccia costante in cantiere con responsabili tecnici, professionisti,
+              enti pubblici e proprietà.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="lang-en-panel" lang="en">
+        <span class="lang-badge">English Overview</span>
+        <h2>Services</h2>
+        <p>
+          <strong>Business Case:</strong> Technical and economic reliability analysis of bids and
+          tenders for awarding contracts and concessions.
+        </p>
+        <p>
+          <strong>Technical Due Diligence &amp; Legal/Administrative Coordination:</strong>
+          Assessment of structural, architectural, and MEP systems together with legal and
+          administrative coordination during acquisitions, sales, or leases to minimize risk.
+        </p>
+        <p>
+          <strong>Project Management (Execution Phase):</strong> Overall coordination with
+          continuous control over costs, schedules, and construction quality.
+        </p>
+        <h3>Some more details</h3>
+        <ul>
+          <li>Market promotion of the real estate initiative;</li>
+          <li>Advisory on selecting the most suitable tender procedure;</li>
+          <li>Consulting for drafting tender documentation, specifications, and construction contracts;</li>
+          <li>
+            Ongoing on-site verification and liaison with technical managers, consultants, public
+            authorities, and property owners.
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <DirectContactBand />
+</BaseLayout>
+
+<style>
+  .service-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .service-card {
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-left: 3px solid var(--navy-900);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+  }
+
+  .service-num {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold-600);
+    margin-bottom: 0.35rem;
+  }
+
+  .service-card h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .service-card p {
+    margin: 0;
+  }
+
+  .details-box {
+    margin-top: 2rem;
+    background-color: var(--stone-100);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+  }
+
+  .details-box h3 {
+    font-size: 1.55rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .details-box ul,
+  .lang-en-panel ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--ink-700);
+  }
+
+  .details-box li,
+  .lang-en-panel li {
+    margin-bottom: 0.5rem;
+  }
+</style>

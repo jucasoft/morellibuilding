@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DirectContactBand from '../components/DirectContactBand.astro';
+import { HISTORIC_PROJECTS } from '../data/site';
+---
+
+<BaseLayout
+  title="Chi siamo"
+  description="La storia del Dott. Salvatore Morelli e di Morelli Building & Real Estate, attiva a Bologna dal 1992 nella gestione di patrimoni e progetti immobiliari."
+>
+  <PageHero
+    eyebrow="Profilo e Storia"
+    title="Chi siamo"
+    lead="Dal 1992 a Bologna, un percorso fondato su competenza tecnica, relazioni internazionali e responsabilità verso ogni progetto immobiliare."
+  />
+
+  <section class="section">
+    <div class="container bilingual-grid">
+      <div class="story-it">
+        <span class="eyebrow">Il Fondatore</span>
+        <h2>Dott. Salvatore Morelli</h2>
+        <p>
+          Il Dott. Salvatore Morelli vive e lavora a Bologna dall’inizio degli anni Ottanta.
+          Durante gli studi in Economia e Commercio avvia importanti collaborazioni con tour
+          operator inglesi e tedeschi nel settore immobiliare e ricettivo, maturando una visione
+          internazionale del mercato.
+        </p>
+        <p>
+          Nel <strong>1988</strong> ricopre il ruolo di Foreign Relation Manager presso Kolges
+          (Bergamo), consolidando esperienze operative nei mercati del Maghreb. Negli anni Novanta
+          opera come Real Estate Area Manager per BEDA Consulting.
+        </p>
+        <p>
+          Nel <strong>1992</strong> fonda <strong>Morelli Building &amp; Real Estate</strong>,
+          dedicandosi alla gestione globale e integrata di patrimoni e progetti immobiliari d’élite
+          in Italia e all’estero. Nel <strong>2006</strong> completa il corso di specializzazione
+          presso il <strong>Politecnico di Milano</strong> («Metodi, tecniche e strumenti
+          professionali per il settore immobiliare»).
+        </p>
+
+        <div class="philanthropy-box">
+          <h3>Impegno Sociale</h3>
+          <p>
+            Accanto all’attività professionale, il Dott. Morelli sostiene attivamente
+            <strong>Save The Children</strong> ed è socio di <strong>Clown 2.0 Onlus</strong>,
+            dove presta volontariato come Clown di Corsia.
+          </p>
+        </div>
+      </div>
+
+      <aside class="lang-en-panel" lang="en">
+        <span class="lang-badge">English Profile</span>
+        <h2>About Us</h2>
+        <p>
+          Dr. Salvatore Morelli has lived and worked in Bologna since the early 1980s. While
+          studying Economics and Commerce, he collaborated with British and German tour operators in
+          the hospitality and real estate sector.
+        </p>
+        <p>
+          In 1988 he served as Foreign Relation Manager at Kolges (Bergamo), gaining experience in
+          Maghreb markets, and during the 1990s he worked as Real Estate Area Manager at BEDA
+          Consulting.
+        </p>
+        <p>
+          In 1992 he founded <strong>Morelli Building &amp; Real Estate</strong>, focusing on
+          global, integrated management of elite residential, hospitality, and commercial assets in
+          Italy and abroad. In 2006 he completed a specialization program at Politecnico di Milano
+          in professional methods, techniques, and tools for the real estate industry.
+        </p>
+        <p>
+          He is also a committed supporter of Save The Children and a volunteer hospital clown with
+          Clown 2.0 Onlus.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Progetti di Rilievo</span>
+        <h2>Interventi e gestioni simbolo sul territorio bolognese</h2>
+      </div>
+
+      <div class="timeline">
+        {
+          HISTORIC_PROJECTS.map((item) => (
+            <article class="timeline-item">
+              <div class="timeline-period">{item.period}</div>
+              <div class="timeline-body">
+                <div class="timeline-top">
+                  <h3>{item.name}</h3>
+                  <span>{item.scale}</span>
+                </div>
+                <p class="timeline-role">{item.role} · {item.location}</p>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <DirectContactBand />
+</BaseLayout>
+
+<style>
+  .story-it h2 {
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    margin-bottom: 1.15rem;
+  }
+
+  .philanthropy-box {
+    margin-top: 2rem;
+    padding: 1.5rem 1.75rem;
+    background-color: var(--stone-100);
+    border: 1px solid var(--stone-200);
+    border-left: 3px solid var(--navy-900);
+    border-radius: var(--radius-md);
+  }
+
+  .philanthropy-box h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .philanthropy-box p {
+    margin: 0;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1.75rem;
+    padding: 1.65rem;
+    background-color: var(--paper);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius-md);
+  }
+
+  .timeline-period {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--gold-600);
+  }
+
+  .timeline-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-top h3 {
+    font-size: 1.65rem;
+    margin: 0;
+  }
+
+  .timeline-top span {
+    font-size: 0.82rem;
+    color: var(--ink-500);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .timeline-role {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy-800);
+    margin-bottom: 0.65rem;
+  }
+
+  .timeline-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 720px) {
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+</style>

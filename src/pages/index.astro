@@ -1,0 +1,506 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import DirectContactBand from '../components/DirectContactBand.astro';
+import { HISTORIC_PROJECTS, SITE, TESTIMONIALS } from '../data/site';
+import { getPublishedNews } from '../lib/news';
+
+const latestNews = (await getPublishedNews()).slice(0, 3);
+const featuredTestimonials = TESTIMONIALS.slice(0, 3);
+---
+
+<BaseLayout title={SITE.name}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow eyebrow-light">Bologna · Dal 1992</span>
+        <h1>Gestione globale e integrata di patrimoni e progetti immobiliari d’élite</h1>
+        <p class="hero-lead">
+          Morelli Building &amp; Real Estate affianca proprietà private, family office e investitori
+          in Italia e all’estero nel settore residenziale, ricettivo e commerciale di prestigio:
+          dal <strong>Project Management</strong> alla <strong>Due Diligence</strong>, fino
+          all’<strong>Agenzia Immobiliare</strong> ({SITE.agencyRole}).
+        </p>
+        <div class="hero-actions">
+          <a href="/servizi/" class="btn btn-gold">Esplora i servizi</a>
+          <a href="/news/" class="btn btn-outline-light">News e proposte</a>
+        </div>
+      </div>
+
+      <aside class="hero-metrics" aria-label="Punti di forza">
+        <div class="metric-item">
+          <strong>30+</strong>
+          <span>Anni di esperienza nel real estate di pregio a Bologna e in Italia</span>
+        </div>
+        <div class="metric-item">
+          <strong>38.000+ mq</strong>
+          <span>Di palazzi storici bolognesi seguiti in project management e commercializzazione</span>
+        </div>
+        <div class="metric-item">
+          <strong>360°</strong>
+          <span>Presidio integrato: business case, cantiere, consulenza legale e locazione</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Aree di Attività</span>
+        <h2>Un unico interlocutore per valorizzare ogni operazione immobiliare</h2>
+        <p>
+          Visione strategica, rigore tecnico e cura delle relazioni: accompagniamo la committenza
+          in ogni fase del ciclo di vita dell’immobile.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">01</span>
+          <h3>Project Management</h3>
+          <p>
+            Coordinamento generale in fase di realizzazione, gestione gare d’appalto, controllo
+            costante di costi, sicurezza, tempi e qualità fino alla consegna chiavi in mano.
+          </p>
+          <a href="/project-management/" class="pillar-link">Approfondisci →</a>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-num">02</span>
+          <h3>Business Case &amp; Due Diligence</h3>
+          <p>
+            Analisi dell’affidabilità tecnica ed economica di offerte e appalti, verifiche
+            strutturali, architettoniche e impiantistiche con coordinamento legale e amministrativo.
+          </p>
+          <a href="/servizi/" class="pillar-link">Scopri i servizi →</a>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-num">03</span>
+          <h3>Agenzia Immobiliare</h3>
+          <p>
+            Compravendita e locazione di immobili residenziali, storici e commerciali di prestigio,
+            con staff multilingue (inglese e tedesco) e sedi operative a Bologna ({SITE.agencyRole}).
+          </p>
+          <a href="/agenzia-immobiliare/" class="pillar-link">Vai all’agenzia →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-split">
+      <div class="about-media">
+        <img
+          src="/images/bologna-panorama.jpg"
+          alt="Panorama del centro storico di Bologna con le torri"
+          loading="lazy"
+        />
+        <div class="about-caption">
+          <strong>Dott. Salvatore Morelli</strong>
+          <span>Fondatore · Attivo nel settore immobiliare dal 1992</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow">Storia e Credibilità</span>
+        <h2>Oltre trent’anni al fianco di famiglie, imprenditori e patrimoni storici</h2>
+        <p>
+          Salvatore Morelli inizia la propria attività nel 1992 occupandosi di gestione globale e
+          integrata di patrimoni e progetti immobiliari in Italia e all’estero nel settore
+          residenziale, ricettivo e commerciale d’élite.
+        </p>
+        <p>
+          Nel corso degli anni ha svolto incarichi di rilievo per personalità del mondo
+          imprenditoriale e finanziario — tra cui Roberto Tunioli, Avv. Luca Cordero di
+          Montezemolo, Ing. Romano Volta, Cav. del Lavoro Dott. Enrico Zobele, Notaio Dott.
+          Stefano Ferretti, Cristian Pederzini, Dott. Massimo Hilbe, Guido Elmi e la Famiglia
+          Borgomanero — seguendo inoltre la gestione del patrimonio immobiliare Ca’ Del Rio e la
+          ristrutturazione completa di una villa di 800 mq in Via Degli Scalini a Bologna.
+        </p>
+        <div class="about-actions">
+          <a href="/chi-siamo/" class="btn btn-primary">Scopri la nostra storia</a>
+          <a href="/dicono-di-me/" class="btn btn-outline">Leggi le referenze</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-stone">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Track Record a Bologna</span>
+        <h2>Palazzi storici e complessi residenziali seguiti</h2>
+      </div>
+
+      <div class="projects-grid">
+        {
+          HISTORIC_PROJECTS.map((project) => (
+            <article class="project-card">
+              <div class="project-meta">
+                <span class="project-period">{project.period}</span>
+                <span class="project-scale">{project.scale}</span>
+              </div>
+              <h3>{project.name}</h3>
+              <p class="project-role">{project.role}</p>
+              <p>{project.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    latestNews.length > 0 && (
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-row-head">
+            <div class="section-header" style="margin-bottom: 0;">
+              <span class="eyebrow">News &amp; Proposte</span>
+              <h2>Aggiornamenti e opportunità selezionate</h2>
+            </div>
+            <a href="/news/" class="btn btn-outline">
+              Tutte le news →
+            </a>
+          </div>
+
+          <div class="news-grid">
+            {latestNews.map((entry) => (
+              <NewsCard entry={entry} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      <div class="section-row-head">
+        <div class="section-header" style="margin-bottom: 0;">
+          <span class="eyebrow">Dicono di me</span>
+          <h2>La fiducia costruita nel tempo</h2>
+        </div>
+        <a href="/dicono-di-me/" class="btn btn-outline">Tutte le testimonianze →</a>
+      </div>
+
+      <div class="quotes-grid">
+        {
+          featuredTestimonials.map((item) => (
+            <blockquote class="quote-card">
+              <p class="quote-text">“{item.quote}”</p>
+              <footer>
+                <strong>{item.name}</strong>
+                <span>{item.role}</span>
+              </footer>
+            </blockquote>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <DirectContactBand />
+</BaseLayout>
+
+<style>
+  .hero {
+    background:
+      linear-gradient(115deg, rgba(8, 21, 51, 0.92) 0%, rgba(14, 34, 82, 0.82) 55%, rgba(8, 21, 51, 0.72) 100%),
+      url('/images/bologna-torri.jpg') center / cover no-repeat;
+    color: #ffffff;
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+    border-bottom: 3px solid var(--gold-500);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 3rem;
+    align-items: end;
+  }
+
+  .eyebrow-light {
+    color: var(--gold-300);
+  }
+
+  .hero h1 {
+    color: #ffffff;
+    font-size: clamp(2.55rem, 5vw, 4rem);
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-lead {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.08rem;
+    max-width: 620px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-lead strong {
+    color: #ffffff;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .hero-metrics {
+    background-color: rgba(8, 21, 51, 0.76);
+    border: 1px solid rgba(216, 192, 150, 0.34);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .metric-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 1.15rem;
+  }
+
+  .metric-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .metric-item strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2.15rem;
+    color: var(--gold-300);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .metric-item span {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .pillar-card {
+    background-color: var(--paper);
+    border: 1px solid var(--stone-200);
+    border-top: 3px solid var(--navy-900);
+    border-radius: var(--radius-md);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pillar-num {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold-600);
+    margin-bottom: 0.65rem;
+  }
+
+  .pillar-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pillar-card p {
+    font-size: 0.95rem;
+    margin-bottom: 1.35rem;
+    flex: 1;
+  }
+
+  .pillar-link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--navy-800);
+  }
+
+  .about-split {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .about-media {
+    position: relative;
+  }
+
+  .about-media img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .about-caption {
+    margin-top: -1.6rem;
+    margin-inline: 1.25rem;
+    position: relative;
+    background-color: var(--navy-950);
+    color: #ffffff;
+    padding: 1.1rem 1.35rem;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--gold-500);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-caption strong {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+  }
+
+  .about-caption span {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .about-content h2 {
+    font-size: clamp(2rem, 3.4vw, 2.7rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+  }
+
+  .project-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+
+  .project-period {
+    color: var(--gold-600);
+    font-weight: 700;
+  }
+
+  .project-scale {
+    color: var(--ink-500);
+  }
+
+  .project-card h3 {
+    font-size: 1.65rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .project-role {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy-800);
+    margin-bottom: 0.75rem;
+  }
+
+  .project-card p:last-child {
+    margin-bottom: 0;
+    font-size: 0.94rem;
+  }
+
+  .section-row-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .quote-card {
+    margin: 0;
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-top: 3px solid var(--gold-500);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .quote-text {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--navy-950);
+    margin-bottom: 1.35rem;
+  }
+
+  .quote-card footer {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--stone-200);
+    padding-top: 0.9rem;
+  }
+
+  .quote-card footer strong {
+    font-size: 0.92rem;
+    color: var(--ink-900);
+  }
+
+  .quote-card footer span {
+    font-size: 0.82rem;
+    color: var(--ink-500);
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid,
+    .pillars-grid,
+    .about-split,
+    .news-grid,
+    .quotes-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

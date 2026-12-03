@@ -1,0 +1,33 @@
+# Configurazione Apache per deploy statico via FTP su Register.it
+# Questo file viene copiato automaticamente in dist/.htaccess da Astro.
+
+ErrorDocument 404 /404.html
+
+# Redirect 301 permanenti dai vecchi URL WordPress (protezione SEO)
+RedirectMatch 301 ^/category/(news|annunci)/?$ /news/
+RedirectMatch 301 ^/prestigioso-locale-commerciale-in-locazione-centro-storico-di-bologna/?$ /news/2025-12-18-locale-commerciale-centro-storico-bologna/
+RedirectMatch 301 ^/locale-commerciale-in-affitto-nel-quadrilatero-di-bologna/?$ /news/2025-02-27-locale-commerciale-quadrilatero-bologna/
+RedirectMatch 301 ^/ufficio-arredato-a-bologna-zona-fiera/?$ /news/2024-08-27-ufficio-arredato-bologna-zona-fiera/
+RedirectMatch 301 ^/in-palazzo-depoca-affittasi-grazioso-appartamento-in-via-de-poeti/?$ /news/2021-04-26-appartamento-in-affitto-via-de-poeti/
+RedirectMatch 301 ^/in-affitto-appartamento-in-prestigioso-palazzo-depoca/?$ /news/2020-06-11-appartamento-palazzo-epoca-via-rolandino/
+RedirectMatch 301 ^/(news-1|1371|in-vendita-splendida-villa-in-colle-osservanza|appartamento-di-grande-fascino-viale-ceccarini|ville-storiche-in-vendita-a-bologna|rinomata-proprieta-in-vendita-sulle-colline-toscane|appartamento-in-vendita-bologna|villa-in-san-lazzaro-sl1)/?$ /news/
+
+# Decommentare queste righe su Register.it quando il certificato SSL HTTPS è attivo:
+# RewriteEngine On
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 5 minutes"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>

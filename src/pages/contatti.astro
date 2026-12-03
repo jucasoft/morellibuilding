@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Contatti"
+  description="Recapiti diretti e sedi di Morelli Building & Real Estate a Bologna: telefono, email, PEC e indirizzi."
+>
+  <PageHero
+    eyebrow="Recapiti Diretti"
+    title="Contatti"
+    lead="Preferiamo un dialogo diretto e riservato. Puoi raggiungerci telefonicamente, via email o presso le nostre sedi a Bologna."
+  />
+
+  <section class="section">
+    <div class="container contacts-layout">
+      <div class="contacts-grid">
+        <article class="contact-card">
+          <span class="contact-label">Telefono</span>
+          <h2>
+            <a href={SITE.phoneHref}>{SITE.phone}</a>
+          </h2>
+          <p>Linea diretta della sede di Bologna per informazioni e appuntamenti.</p>
+          <a href={SITE.phoneHref} class="btn btn-primary">Chiama ora</a>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-label">Posta Elettronica</span>
+          <h2>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </h2>
+          <p>Per richieste relative a Project Management, consulenza immobiliare o proposte in portafoglio.</p>
+          <a href={`mailto:${SITE.email}`} class="btn btn-outline">Invia un’email</a>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-label">PEC (Posta Elettronica Certificata)</span>
+          <h2>
+            <a href={`mailto:${SITE.pec}`}>{SITE.pec}</a>
+          </h2>
+          <p>Canale ufficiale per comunicazioni amministrative, contrattuali e documentali.</p>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-label">Dati Societari</span>
+          <h2>{SITE.name}</h2>
+          <ul class="legal-data">
+            <li><strong>Partita IVA:</strong> {SITE.vat}</li>
+            <li><strong>Agenzia Immobiliare:</strong> {SITE.agencyRole}</li>
+            <li><strong>Fondatore:</strong> {SITE.founder}</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="offices-section">
+        <span class="eyebrow">Le nostre sedi a Bologna</span>
+        <h2>Dove riceviamo su appuntamento</h2>
+        <div class="offices-grid">
+          <article class="office-card office-main">
+            <span class="office-tag">Sede Principale</span>
+            <h3>{SITE.address.street}</h3>
+            <p>{SITE.address.city}</p>
+            <a
+              href={SITE.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="office-link"
+            >
+              Apri su Google Maps →
+            </a>
+          </article>
+
+          {
+            SITE.address.agencyOffices.map((office) => (
+              <article class="office-card">
+                <span class="office-tag">{office.label}</span>
+                <h3>{office.address}</h3>
+                <p>Agenzia Immobiliare {SITE.agencyRole}</p>
+                <a
+                  href={office.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="office-link"
+                >
+                  Apri su Google Maps →
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contacts-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .contact-card {
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-top: 3px solid var(--navy-900);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+    margin-bottom: 0.55rem;
+  }
+
+  .contact-card h2 {
+    font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+    margin-bottom: 0.65rem;
+    word-break: break-word;
+  }
+
+  .contact-card h2 a {
+    color: var(--navy-950);
+    text-decoration: none;
+  }
+
+  .contact-card h2 a:hover {
+    color: var(--gold-600);
+  }
+
+  .contact-card p {
+    margin-bottom: 1.25rem;
+    font-size: 0.94rem;
+  }
+
+  .legal-data {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.94rem;
+    color: var(--ink-700);
+  }
+
+  .offices-section h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    margin-bottom: 1.75rem;
+  }
+
+  .offices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .office-card {
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius-md);
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .office-main {
+    background-color: var(--navy-950);
+    border-color: var(--navy-950);
+    color: #ffffff;
+  }
+
+  .office-main h3 {
+    color: #ffffff;
+  }
+
+  .office-main p {
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .office-main .office-link {
+    color: var(--gold-300);
+  }
+
+  .office-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+    margin-bottom: 0.6rem;
+  }
+
+  .office-main .office-tag {
+    color: var(--gold-300);
+  }
+
+  .office-card h3 {
+    font-size: 1.45rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .office-card p {
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+
+  .office-link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 900px) {
+    .contacts-grid,
+    .offices-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

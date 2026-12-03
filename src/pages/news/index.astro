@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import DirectContactBand from '../../components/DirectContactBand.astro';
+import { getPublishedNews } from '../../lib/news';
+
+const posts = await getPublishedNews();
+const categories = ['Tutte', ...Array.from(new Set(posts.map((p) => p.data.category)))];
+---
+
+<BaseLayout
+  title="News"
+  description="Aggiornamenti, notizie e proposte immobiliari selezionate di Morelli Building & Real Estate a Bologna."
+>
+  <PageHero
+    eyebrow="Aggiornamenti e Portafoglio"
+    title="News"
+    lead="Notizie, iniziative e opportunità immobiliari selezionate nel centro storico di Bologna e nelle principali aree di pregio."
+  />
+
+  <section class="section">
+    <div class="container">
+      {
+        categories.length > 2 && (
+          <div class="filter-bar" role="tablist" aria-label="Filtra per categoria">
+            {categories.map((cat, idx) => (
+              <button
+                type="button"
+                class:list={['filter-btn', { 'is-active': idx === 0 }]}
+                data-filter={cat}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        posts.length > 0 ? (
+          <div class="news-archive-grid" data-news-grid>
+            {posts.map((entry) => (
+              <NewsCard entry={entry} />
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <h2>Nessuna notizia pubblicata al momento</h2>
+            <p>Torna presto per consultare gli aggiornamenti di Morelli Building &amp; Real Estate.</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <DirectContactBand
+    title="Desideri maggiori dettagli su una proposta o una notizia?"
+    subtitle="Contattaci direttamente telefonicamente o via email per ricevere informazioni riservate."
+  />
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-news-grid] [data-category]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter ?? 'Tutte';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      cards.forEach((card) => {
+        const match = selected === 'Tutte' || card.dataset.category === selected;
+        card.hidden = !match;
+      });
+    });
+  });
+</script>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .filter-btn {
+    padding: 0.55rem 1.15rem;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-700);
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--navy-900);
+    color: var(--navy-950);
+  }
+
+  .filter-btn.is-active {
+    background-color: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #ffffff;
+  }
+
+  .news-archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .empty-state {
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius-md);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  @media (max-width: 980px) {
+    .news-archive-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .news-archive-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

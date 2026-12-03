@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DirectContactBand from '../components/DirectContactBand.astro';
+import { TESTIMONIALS } from '../data/site';
+---
+
+<BaseLayout
+  title="Dicono di me"
+  description="Testimonianze e referenze di clienti, family officer, imprenditori e professionisti che hanno collaborato con il Dott. Salvatore Morelli."
+>
+  <PageHero
+    eyebrow="Referenze e Fiducia"
+    title="Dicono di me"
+    lead="Le parole di family officer, imprenditori e professionisti con cui abbiamo condiviso progetti, ristrutturazioni e gestioni patrimoniali."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="testimonials-grid">
+        {
+          TESTIMONIALS.map((item) => (
+            <article class="testimonial-card">
+              {'motto' in item && item.motto && <span class="motto">{item.motto}</span>}
+              <blockquote>
+                <p>“{item.quote}”</p>
+              </blockquote>
+              {'detail' in item && item.detail && <p class="testimonial-detail">{item.detail}</p>}
+              <footer>
+                <strong>{item.name}</strong>
+                <span>{item.role}</span>
+              </footer>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <DirectContactBand />
+</BaseLayout>
+
+<style>
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+
+  .testimonial-card {
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-top: 3px solid var(--navy-900);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .motto {
+    align-self: flex-start;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+    background-color: var(--gold-100);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-card blockquote {
+    margin: 0 0 1rem;
+  }
+
+  .testimonial-card blockquote p {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.38;
+    color: var(--navy-950);
+    margin: 0;
+  }
+
+  .testimonial-detail {
+    font-size: 0.93rem;
+    color: var(--ink-700);
+    margin-bottom: 1.25rem;
+  }
+
+  .testimonial-card footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--stone-200);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial-card footer strong {
+    color: var(--ink-900);
+    font-size: 0.96rem;
+  }
+
+  .testimonial-card footer span {
+    color: var(--ink-500);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 820px) {
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

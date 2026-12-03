@@ -1,0 +1,132 @@
+{
+  "hosting": {
+    "public": "dist",
+    "cleanUrls": true,
+    "trailingSlash": true,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/category/news",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/category/news/",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/category/annunci",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/category/annunci/",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/prestigioso-locale-commerciale-in-locazione-centro-storico-di-bologna{,/}",
+        "destination": "/news/2025-12-18-locale-commerciale-centro-storico-bologna/",
+        "type": 301
+      },
+      {
+        "source": "/locale-commerciale-in-affitto-nel-quadrilatero-di-bologna{,/}",
+        "destination": "/news/2025-02-27-locale-commerciale-quadrilatero-bologna/",
+        "type": 301
+      },
+      {
+        "source": "/ufficio-arredato-a-bologna-zona-fiera{,/}",
+        "destination": "/news/2024-08-27-ufficio-arredato-bologna-zona-fiera/",
+        "type": 301
+      },
+      {
+        "source": "/in-palazzo-depoca-affittasi-grazioso-appartamento-in-via-de-poeti{,/}",
+        "destination": "/news/2021-04-26-appartamento-in-affitto-via-de-poeti/",
+        "type": 301
+      },
+      {
+        "source": "/in-affitto-appartamento-in-prestigioso-palazzo-depoca{,/}",
+        "destination": "/news/2020-06-11-appartamento-palazzo-epoca-via-rolandino/",
+        "type": 301
+      },
+      {
+        "source": "/news-1{,/}",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/in-vendita-splendida-villa-in-colle-osservanza{,/}",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/appartamento-di-grande-fascino-viale-ceccarini{,/}",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/ville-storiche-in-vendita-a-bologna{,/}",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/rinomata-proprieta-in-vendita-sulle-colline-toscane{,/}",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/appartamento-in-vendita-bologna{,/}",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/villa-in-san-lazzaro-sl1{,/}",
+        "destination": "/news/",
+        "type": 301
+      },
+      {
+        "source": "/1371{,/}",
+        "destination": "/news/",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "/_astro/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/{images,uploads}/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      }
+    ]
+  }
+}

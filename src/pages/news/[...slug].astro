@@ -1,0 +1,262 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DirectContactBand from '../../components/DirectContactBand.astro';
+import { SITE } from '../../data/site';
+import { formatItalianDate, formatIsoDate, getPublishedNews, type NewsEntry } from '../../lib/news';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedNews();
+  return posts.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: NewsEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, summary, category, location, coverImage, coverAlt, gallery, attachment } =
+  entry.data;
+
+const articleUrl = new URL(`/news/${entry.id}/`, SITE.url).toString();
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: summary,
+  datePublished: formatIsoDate(date),
+  dateModified: formatIsoDate(date),
+  articleSection: category,
+  mainEntityOfPage: articleUrl,
+  image: coverImage ? new URL(coverImage, SITE.url).toString() : new URL('/images/bologna-torri.jpg', SITE.url).toString(),
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/images/logo-morelli.png', SITE.url).toString(),
+    },
+  },
+};
+---
+
+<BaseLayout title={title} description={summary} image={coverImage} jsonLd={articleSchema}>
+  <article class="news-article">
+    <header class="article-header">
+      <div class="container-narrow">
+        <a href="/news/" class="back-link">← Tutte le news</a>
+        <div class="article-meta">
+          <span class="article-badge">{category}</span>
+          <time datetime={formatIsoDate(date)}>{formatItalianDate(date)}</time>
+          {location && <span>· {location}</span>}
+        </div>
+        <h1>{title}</h1>
+        <p class="article-summary">{summary}</p>
+      </div>
+    </header>
+
+    <div class="container-narrow article-content-wrap">
+      {
+        coverImage && (
+          <figure class="article-cover">
+            <img src={coverImage} alt={coverAlt ?? title} />
+          </figure>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        attachment && (
+          <div class="attachment-box">
+            <div>
+              <span class="attachment-kicker">Documento allegato</span>
+              <strong>{attachment.label}</strong>
+            </div>
+            <a
+              href={attachment.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Apri documento →
+            </a>
+          </div>
+        )
+      }
+
+      {
+        gallery.length > 0 && (
+          <section class="gallery-section" aria-label="Galleria fotografica">
+            <h2>Galleria fotografica</h2>
+            <div class="gallery-grid">
+              {gallery.map((imgUrl, index) => (
+                <a href={imgUrl} target="_blank" rel="noopener noreferrer" class="gallery-item">
+                  <img
+                    src={imgUrl}
+                    alt={`${title} — immagine ${index + 1}`}
+                    loading="lazy"
+                  />
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </div>
+  </article>
+
+  <DirectContactBand
+    title="Vuoi ricevere maggiori informazioni su questo annuncio?"
+    subtitle="Contatta direttamente lo studio Morelli Building & Real Estate telefonicamente o via email."
+  />
+</BaseLayout>
+
+<style>
+  .article-header {
+    background-color: var(--navy-950);
+    color: #ffffff;
+    padding-block: clamp(2.75rem, 5vw, 4.25rem);
+    border-bottom: 3px solid var(--gold-500);
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--gold-300);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link:hover {
+    color: #ffffff;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 0.9rem;
+  }
+
+  .article-badge {
+    background-color: rgba(184, 147, 90, 0.22);
+    border: 1px solid rgba(216, 192, 150, 0.45);
+    color: var(--gold-300);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  .article-header h1 {
+    color: #ffffff;
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    margin-bottom: 1rem;
+  }
+
+  .article-summary {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 1.08rem;
+    margin: 0;
+  }
+
+  .article-content-wrap {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .article-cover {
+    margin: 0 0 2.25rem;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--stone-200);
+    box-shadow: var(--shadow-md);
+  }
+
+  .article-cover img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+  }
+
+  .attachment-box {
+    margin-top: 2.25rem;
+    padding: 1.35rem 1.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-left: 3px solid var(--gold-500);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .attachment-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+    margin-bottom: 0.2rem;
+  }
+
+  .attachment-box strong {
+    color: var(--navy-950);
+  }
+
+  .gallery-section {
+    margin-top: 3rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--stone-200);
+  }
+
+  .gallery-section h2 {
+    font-size: 1.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .gallery-item {
+    display: block;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--stone-200);
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.04);
+  }
+</style>

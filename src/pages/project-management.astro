@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DirectContactBand from '../components/DirectContactBand.astro';
+---
+
+<BaseLayout
+  title="Project Management"
+  description="Governo completo di interventi immobiliari e ristrutturazioni: risparmio di costi, sicurezza dei lavori, rispetto dei tempi e raggiungimento dei risultati."
+>
+  <PageHero
+    eyebrow="Governo del Progetto"
+    title="Project Management"
+    lead="Anticipare rischi e opportunità attraverso l'analisi rigorosa dei numeri, la presenza costante sul campo e la cura delle relazioni tra tutti gli attori del cantiere."
+  />
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Valore per la Committenza</span>
+        <h2>I quattro pilastri del nostro metodo</h2>
+      </div>
+
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <h3>Risparmio di costi</h3>
+          <p>Controllo puntuale di preventivi, varianti, capitolati e stati di avanzamento lavori.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>Sicurezza dei lavori</h3>
+          <p>Presidio rigoroso degli adempimenti normativi e della sicurezza operativa in cantiere.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>Rispetto delle tempistiche</h3>
+          <p>Pianificazione realistica e monitoraggio continuo per rispettare le scadenze concordate.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>Raggiungimento dei risultati</h3>
+          <p>Allineamento costante tra obiettivi strategici della proprietà e qualità finale dell’opera.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container bilingual-grid">
+      <div class="pm-copy">
+        <span class="eyebrow">Approccio Operativo</span>
+        <h2>Visione strategica e gestione delle relazioni in cantiere</h2>
+        <p>
+          L’esperienza sul campo del Dott. Salvatore Morelli consente di leggere in anticipo le
+          criticità e le opportunità di ogni operazione immobiliare, combinando l’analisi puntuale
+          dei dati economici e tecnici con un coordinamento diretto e presente.
+        </p>
+        <p>
+          Un progetto complesso non si governa solo sui documenti: la qualità del risultato finale
+          nasce dalla capacità di armonizzare le competenze e le relazioni interpersonali tra
+          progettisti, tecnici, maestranze, imprese esecutrici, enti pubblici e proprietà.
+        </p>
+        <p>
+          Dalla ristrutturazione di residenze di pregio e ville storiche fino al recupero di
+          palazzi di migliaia di metri quadrati nel centro storico di Bologna, il nostro ruolo è
+          tutelare l’interesse del committente in ogni scelta.
+        </p>
+      </div>
+
+      <aside class="lang-en-panel" lang="en">
+        <span class="lang-badge">English Overview</span>
+        <h2>Project Management</h2>
+        <p>
+          Through detailed analytical assessment and hands-on fieldwork, Dr. Morelli anticipates
+          both project risks and opportunities, delivering four measurable benefits to clients:
+        </p>
+        <ul>
+          <li><strong>Saving money</strong> through disciplined cost control;</li>
+          <li><strong>Works safety</strong> across every phase on site;</li>
+          <li><strong>Respecting deadlines</strong> via proactive scheduling and coordination;</li>
+          <li><strong>Results attaining</strong> in full alignment with agreed objectives.</li>
+        </ul>
+        <p>
+          Alongside strategic vision, particular care is dedicated to interpersonal relationships
+          among designers, consultants, workforce, and property owners.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <DirectContactBand
+    title="Stai pianificando una ristrutturazione o uno sviluppo immobiliare?"
+    subtitle="Contattaci direttamente per una valutazione preliminare riservata del tuo intervento."
+  />
+</BaseLayout>
+
+<style>
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.35rem;
+  }
+
+  .benefit-card {
+    background-color: var(--paper);
+    border: 1px solid var(--stone-200);
+    border-top: 3px solid var(--gold-500);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+  }
+
+  .benefit-card h3 {
+    font-size: 1.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .benefit-card p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .pm-copy h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .lang-en-panel ul {
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--ink-700);
+  }
+
+  .lang-en-panel li {
+    margin-bottom: 0.45rem;
+  }
+
+  @media (max-width: 960px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

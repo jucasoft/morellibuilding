@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DirectContactBand from '../components/DirectContactBand.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Agenzia Immobiliare"
+  description="Morelli Building & Real Estate (Ruolo 668): agenzia immobiliare a Bologna per compravendite e locazioni di prestigio con staff multilingue."
+>
+  <PageHero
+    eyebrow={`Intermediazione Immobiliare · ${SITE.agencyRole}`}
+    title="Agenzia Immobiliare"
+    lead="Compravendita e locazione di immobili residenziali, storici e commerciali a Bologna, con assistenza multilingue e condizioni trasparenti."
+  />
+
+  <section class="section">
+    <div class="container bilingual-grid">
+      <div class="agency-it">
+        <span class="eyebrow">Struttura e Sedi</span>
+        <h2>Morelli Building ({SITE.agencyRole})</h2>
+        <p>
+          La <strong>Morelli Building &amp; Real Estate ({SITE.agencyRole})</strong> opera a
+          Bologna attraverso le proprie sedi di <strong>Via Dell’Arcoveggio 49/5</strong> e
+          <strong>Piazza Minghetti 1</strong>, affiancate dalla sede direzionale di
+          <strong>Via Alfredo Calzoni 1/3</strong>.
+        </p>
+        <p>
+          La struttura si avvale di assistenti multilingue (<strong>inglese e tedesco</strong>),
+          responsabili commerciali e gestionali e personale amministrativo dedicato, per seguire
+          con puntualità sia la clientela italiana sia gli investitori internazionali.
+        </p>
+
+        <div class="commission-box">
+          <h3>Provvigioni di Agenzia</h3>
+          <div class="commission-grid">
+            <div class="commission-item">
+              <strong>3%</strong>
+              <span>Compravendita immobiliare</span>
+            </div>
+            <div class="commission-item">
+              <strong>10%</strong>
+              <span>Sul canone annuo per locazioni e affittanze</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-news">
+          <a href="/news/" class="btn btn-primary">Consulta le proposte e le news →</a>
+        </div>
+      </div>
+
+      <aside class="lang-en-panel" lang="en">
+        <span class="lang-badge">English Overview</span>
+        <h2>Real Estate Agency</h2>
+        <p>
+          <strong>Morelli Building ({SITE.agencyRole})</strong> operates in Bologna from its
+          offices at <strong>Via Dell’Arcoveggio 49/5</strong> and
+          <strong>Piazza Minghetti 1</strong>.
+        </p>
+        <p>
+          Our team includes multilingual assistants (<strong>English and German</strong>),
+          commercial and management executive managers, and dedicated administrative staff.
+        </p>
+        <h3>Agency Commissions</h3>
+        <ul>
+          <li><strong>3%</strong> for sale-purchase transactions;</li>
+          <li><strong>10%</strong> on annual lease for rentals.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <DirectContactBand />
+</BaseLayout>
+
+<style>
+  .agency-it h2 {
+    font-size: clamp(1.95rem, 3.2vw, 2.55rem);
+    margin-bottom: 1rem;
+  }
+
+  .commission-box {
+    margin-top: 2rem;
+    padding: 1.75rem;
+    background-color: var(--surface);
+    border: 1px solid var(--stone-200);
+    border-top: 3px solid var(--gold-500);
+    border-radius: var(--radius-md);
+  }
+
+  .commission-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .commission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .commission-item {
+    padding: 1.15rem 1.25rem;
+    background-color: var(--paper);
+    border: 1px solid var(--stone-200);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .commission-item strong {
+    font-family: var(--font-serif);
+    font-size: 2.3rem;
+    line-height: 1;
+    color: var(--navy-950);
+  }
+
+  .commission-item span {
+    font-size: 0.88rem;
+    color: var(--ink-700);
+  }
+
+  .cta-news {
+    margin-top: 1.75rem;
+  }
+
+  .lang-en-panel ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--ink-700);
+  }
+
+  .lang-en-panel li {
+    margin-bottom: 0.4rem;
+  }
+
+  @media (max-width: 600px) {
+    .commission-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
